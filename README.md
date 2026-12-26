@@ -79,4 +79,6 @@ Open an [issue](https://github.com/Muhammad-Hamza-dev-1899/duet-audio/issues). I
 
 ## License
 
-Licensed under the [MIT License](LICENSE). The desktop builds contain third-party Go packages under their own licenses, listed in [NOTICE.txt](portable/NOTICE.txt).
+You may install and run Duet unchanged. Modifying or redistributing it requires prior written permission. See the [license](LICENSE). Earlier MIT releases retain their original terms.
+
+ The desktop builds contain third-party Go packages under their own licenses, listed in [NOTICE.txt](portable/NOTICE.txt).
