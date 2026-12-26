@@ -1,0 +1,106 @@
+window.duet, .duet headerbar {
+  background: #15151e;
+  color: #f7f6fd;
+  font-family: "Ubuntu Sans", "Cantarell", sans-serif;
+  font-size: 14px;
+}
+.duet headerbar {
+  padding: 6px 10px 6px 16px;
+  box-shadow: none;
+  border: none;
+}
+.duet .brand { font-size: 18px; font-weight: 750; letter-spacing: -.6px; }
+.duet button {
+  color: #f5f4fc;
+  background: #262632;
+  box-shadow: none;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  text-shadow: none;
+  -gtk-icon-shadow: none;
+  font-weight: 600;
+  transition: background-color 120ms ease;
+}
+.duet button:hover { background-color: #343443; }
+.duet button:active { background-color: #414156; }
+.duet button:focus-visible { outline: 2px solid #ae99ff; outline-offset: 2px; }
+.duet button.settings { padding: 4px 11px; color: #dedee9; font-size: 13px; }
+.duet windowcontrols button {
+  color: #e1e1ec;
+  border-radius: 50%;
+  background: transparent;
+}
+.duet windowcontrols button image { background: #272733; }
+.duet windowcontrols button:hover image { background-color: #393948; }
+.duet .body { padding: 10px 30px 28px; }
+.duet .heading {
+  margin-top: 13px;
+  font-weight: 760;
+  font-size: 30px;
+  letter-spacing: -1px;
+}
+.duet .hint {
+  color: #b3b2c2;
+  margin-top: 6px;
+  font-size: 14px;
+}
+.duet .section { margin: 29px 2px 2px; }
+.duet .title { font-size: 15px; font-weight: 680; }
+.duet .count { font-size: 13px; color: #aaa9bb; }
+.duet .slot { margin-top: 10px; }
+.duet .slot {
+  background-color: #21212d;
+  border: 1px solid #343443;
+  border-radius: 16px;
+  padding: 13px 16px;
+}
+.duet .slot:hover {
+  background-color: #2b2a3a;
+  border-color: #57546c;
+}
+.duet .slot menubutton > button:disabled, .duet .slot menubutton:disabled { opacity: 1; }
+.duet .slot .name { font-weight: 680; font-size: 16px; color: #f7f6fc; }
+.duet .state { font-size: 13px; font-weight: 400; color: #acabbe; }
+.duet .state.connected { color: #79e7c6; }
+.duet .slot .badge { min-height: 44px; min-width: 44px; border-radius: 50%; }
+.duet .lavender .badge { color: #c5a4ff; background-color: #39304f; }
+.duet .mint .badge { color: #78ebd0; background-color: #203d3f; }
+.duet .arrow { color: #aaa9bb; }
+.duet popover contents { background-color: #252532; padding: 8px; border-radius: 14px; }
+.duet popover arrow { background-color: #252532; }
+.duet popover separator { margin: 4px; background-color: #3a3949; }
+.duet popover button { padding: 9px 12px; min-width: 224px; }
+.duet .alert {
+  padding: 10px 14px;
+  margin-top: 12px;
+  font-size: 13px;
+  color: #ffc6ae;
+  background: #37282a;
+  border-radius: 10px;
+}
+.duet .actions { margin-top: 22px; }
+.duet .actions button { min-height: 42px; border-radius: 14px; font-size: 15px; font-weight: 700; }
+.duet button.primary {
+  background-color: #b9a4ff;
+  color: #201637;
+}
+.duet button.primary:hover { background-color: #c8b7ff; }
+.duet button.primary:active { background-color: #a890ee; }
+.duet button.primary:disabled { background-color: #8776b8; color: #1d142e; }
+.duet .slot menubutton > button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.duet .levels { margin-left: 10px; }
+.duet .levels button {
+  background-color: #383849;
+  min-width: 30px;
+  min-height: 30px;
+  padding: 0;
+  border-radius: 50%;
+}
+.duet .levels button.text-button { padding: 0 12px; border-radius: 14px; }
+.duet .levels button:hover { background-color: #4a4a5c; }
+.duet .levels button:disabled { opacity: .5; }
+.duet .percent { font-weight: 600; font-variant-numeric: tabular-nums; }

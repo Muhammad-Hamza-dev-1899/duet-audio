@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+
+# Signing keys, editors and tools
+*.jks
+*.keystore
+.agents/
+.aws/
+.codex/
+.claude/
+.idea/
+.vscode/

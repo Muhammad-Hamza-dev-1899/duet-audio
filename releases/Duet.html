@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12111e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Duet · Shared audio</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiIgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmFjayIgeDI9Ii44IiB5Mj0iMSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiMzODMyNTEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxOTE4MjYiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InNwZWN0cnVtIj4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI2JjOWFmZiIvPjxzdG9wIG9mZnNldD0iLjQ1IiBzdG9wLWNvbG9yPSIjYTJhZWZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNjVmNGQxIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB4PSIzIiB5PSIzIiB3aWR0aD0iOTAiIGhlaWdodD0iOTAiIHJ4PSIyNSIgZmlsbD0idXJsKCNiYWNrKSIgc3Ryb2tlPSIjNTI0ODY5IiBzdHJva2Utd2lkdGg9IjIiLz4KICA8cGF0aCBkPSJNMTggNDR2OE0zMCAzM3YzME00MiAyMXY1NE01NCAzN3YyMk02NiAyOXYzOE03OCA0NHY4IgogICAgICAgIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNzcGVjdHJ1bSkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSI3Ii8+Cjwvc3ZnPgo=">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+
+<style>:root {
+ color-scheme:dark;--base:#10101a;--card:#1c1c2b;--ink:#f6f5fe;--soft:#b7b6cc;--lav:#c1a4ff;--mint:#78ead3;
+ --line:#38374b;--button:#29293c;--accent:var(--lav);--cta:#bca6ff;--oncta:#21143b;--warn:#ffd598;
+ font:100%/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Ubuntu Sans",sans-serif
+}
+* {box-sizing:border-box}
+[hidden],.symbols{display:none!important}
+body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 25% 7%,#9566e012,transparent 38%),radial-gradient(ellipse at 76% 6%,#47e3c10b,transparent 36%),var(--base);min-height:100vh}
+#shell{max-width:52rem;margin:auto;padding:calc(12px + env(safe-area-inset-top)) max(18px,4vw) calc(24px + env(safe-area-inset-bottom))}
+header,.bar,.actions,.tools,.brand,.device,.slider,.phoneTools,#more{display:flex;align-items:center;gap:.75rem}
+header,.bar{justify-content:space-between}
+header{min-height:54px}
+.brand{font-size:1.45rem;letter-spacing:-.06em;font-weight:760;gap:.5rem}
+svg{width:1.25rem;height:1.25rem;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button,select,input {font:inherit;color:inherit;cursor:pointer;max-width:100%}
+button,select {border:0;border-radius:14px;background:var(--button);font-weight:600;min-height:44px}
+button {display:inline-flex;gap:.5rem;align-items:center;justify-content:center;line-height:1.22;padding:.7rem 1rem;transition:filter .18s,transform .18s;touch-action:manipulation}
+button:hover,select:hover {filter:brightness(1.15)}
+button:active {transform:scale(.98)}
+button:disabled{cursor:default;opacity:.52}
+:focus-visible {outline:3px solid var(--accent);outline-offset:3px}
+.circle{border-radius:50%;width:44px;min-width:44px;height:44px;padding:0;font-size:1.5rem;font-weight:450}
+.tools{gap:.55rem;font-size:.92rem}
+.hero{text-align:center;padding:1.1rem 0 .65rem}
+#art{width:min(100%,25rem);height:auto;display:block;margin:auto}
+body.sharing #art{filter:drop-shadow(0 0 16px #b49dff24)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(1.85rem,5vw,2.45rem);font-weight:730;line-height:1.14;letter-spacing:-.052em;margin:1rem 0 .48rem}
+h2{font-size:1.1rem;line-height:1.3;letter-spacing:-.022em}
+h3{font-size:1.06rem}
+p{color:var(--soft);overflow-wrap:anywhere}
+#desktop,#portable{margin-top:.65rem}
+.bar{flex-wrap:wrap}
+.link{background:none;color:var(--lav);padding:0 .2rem;font-size:.95rem}
+#cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:.4rem}
+.panel{border:1px solid var(--line);border-radius:22px;padding:1.25rem;background:var(--card);min-width:0}
+article+article{--accent:var(--mint)}
+.device{gap:.85rem}
+.badge{display:grid;place-items:center;width:48px;height:48px;color:var(--accent);border-radius:16px;background:color-mix(in srgb,var(--accent) 13%,transparent);flex-shrink:0}
+.badge svg{width:25px;height:25px}
+.identity {min-width:0;flex:1}
+.caption{font-size:.82rem;color:var(--soft);font-weight:500}
+.chooser{position:relative;margin-top:-2px}
+.chooser svg{pointer-events:none;position:absolute;right:0;top:50%;transform:translateY(-50%);width:17px;color:var(--soft)}
+.chooser select{appearance:none;-webkit-appearance:none;width:100%;background:transparent;font-weight:690;padding:0 24px 0 0;letter-spacing:-.02em;font-size:1.12rem;min-height:35px;text-overflow:ellipsis;border-radius:3px}
+.chooser select:disabled{opacity:1;-webkit-text-fill-color:var(--ink);cursor:default}
+.chooser select:disabled+svg{display:none}
+option{background:var(--card);color:var(--ink)}
+.state{font-size:.91rem;color:var(--soft);margin-top:.8rem;display:flex;align-items:center;gap:8px;overflow-wrap:anywhere}
+.state::before{content:"";background:currentColor;width:7px;height:7px;border-radius:50%;flex:none}
+.ok{color:var(--accent)}
+.warning{color:var(--warn)}
+.volume{border-top:1px solid var(--line);margin-top:1rem;padding-top:.8rem}
+.volume .bar{font-size:.88rem;font-weight:500;color:var(--soft)}
+output{font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink);font-size:1rem}
+.slider{gap:.6rem;margin-top:6px}
+input[type=range]{width:100%;height:44px;min-width:40px;margin:0;accent-color:var(--accent);appearance:none;background:linear-gradient(to right,var(--accent) var(--pct),var(--line) var(--pct)) center/100% 6px no-repeat}
+input::-webkit-slider-thumb{appearance:none;background:var(--accent);height:20px;width:20px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 1px var(--accent)}
+input::-moz-range-thumb{background:var(--accent);height:17px;width:17px;border-radius:50%;border:2px solid var(--card)}
+.actions{margin-top:1.35rem}
+.actions button{min-height:54px;padding-inline:.6rem;border-radius:16px;font-size:1.02rem}
+#test {flex:1}
+.primary{background:var(--cta);color:var(--oncta);font-weight:700;flex:1.6}
+.footer,#more{font-size:.85rem;text-align:center;justify-content:center;margin-top:.7rem}
+.footer:empty{display:none}
+#error,#advice{padding:.85rem 1rem;background:var(--button);border-radius:14px;margin-top:1rem;font-size:.94rem;color:var(--warn)}
+#portable select{padding:5px;min-width:10rem;max-width:100%;font-size:1rem}
+#portable .panel{margin-top:10px}
+ol{padding-left:1.4rem;line-height:1.45;margin:.65rem 0 0}
+li+li{margin-top:8px}
+li::marker{font-weight:650;color:var(--lav)}
+#phoneDevices:not(:empty),.phoneTools:has(button:not([hidden])),.unmute{margin-top:1rem}
+.phoneTools{flex-wrap:wrap}
+#player{margin-top:1.2rem;padding:1rem}
+#filename{overflow-wrap:anywhere;flex:1;min-width:0}
+video{width:100%;display:block;background:#090910;max-height:60vh;border-radius:12px;margin-top:12px}
+video.audio{height:64px}
+dialog{color:var(--ink);width:min(92%,28rem);padding:1.5rem;background:var(--card);border:1px solid var(--line);border-radius:22px;max-height:85vh}
+dialog::backdrop{background:#070710a8}
+dialog p{margin:.7rem 0 1rem}
+dialog button.primary{width:100%}
+@media(min-width:900px){#shell{padding-inline:2rem}}
+@media(max-width:650px){
+ #shell{max-width:32rem}
+ #cards{grid-template-columns:1fr;gap:.75rem}
+ .hero{padding:.6rem 0 .3rem}
+ #art{width:min(90%,19rem)}
+ #hint{font-size:.96rem}
+ .panel{padding:1rem;border-radius:18px}
+ .actions{gap:9px}
+ .actions button{font-size:.98rem}
+ .state{margin-top:.55rem}
+ .volume{margin-top:.7rem;padding-top:.6rem}
+ .chooser select{min-height:44px}
+ .slider{margin-top:0}
+ .tools button:first-child{padding-inline:10px}
+ .brand img{width:33px;height:33px}
+ h1{margin-top:.7rem}
+}
+@media(max-width:355px){.actions,.tools{flex-wrap:wrap}.actions button{flex:auto;width:100%}header{gap:5px}.tools{gap:4px}.tools svg{width:16px}.brand{font-size:1.2rem}}
+@media(prefers-color-scheme:light){
+ :root{color-scheme:light;--base:#f7f7fd;--card:#fff;--ink:#201f32;--soft:#55556f;--lav:#6944bd;--mint:#06766a;--button:#ebeaf5;--line:#d9d8e7;--cta:#6441b4;--oncta:#fff;--warn:#8d4411}
+ button:hover,select:hover{filter:brightness(.96)}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(forced-colors:active){button,.panel{border:1px solid CanvasText}input[type=range]{appearance:auto}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+<symbol id="bt" viewBox="0 0 24 24"><path d="m6 6 12 11-6 5V2l6 5L6 18"/></symbol>
+<symbol id="phones" viewBox="0 0 24 24"><path d="M3 16v-4a9 9 0 0 1 18 0v4"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M3 17v-5h18v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v3"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z"/></symbol>
+<symbol id="audio" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3ZM16 9q3 3 0 6M19 5q7 7 0 14"/></symbol>
+<symbol id="wave" viewBox="0 0 24 24"><path d="M2 11v2m4-6v10m4-14v18m4-12v6m4-10v14m4-8v2"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="help-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4 3c-1 .4-1 1-1 2m0 3v.2"/></symbol>
+<symbol id="stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/></symbol>
+</svg>
+<div id="shell">
+<header>
+<div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiIgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmFjayIgeDI9Ii44IiB5Mj0iMSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiMzODMyNTEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxOTE4MjYiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InNwZWN0cnVtIj4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI2JjOWFmZiIvPjxzdG9wIG9mZnNldD0iLjQ1IiBzdG9wLWNvbG9yPSIjYTJhZWZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNjVmNGQxIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB4PSIzIiB5PSIzIiB3aWR0aD0iOTAiIGhlaWdodD0iOTAiIHJ4PSIyNSIgZmlsbD0idXJsKCNiYWNrKSIgc3Ryb2tlPSIjNTI0ODY5IiBzdHJva2Utd2lkdGg9IjIiLz4KICA8cGF0aCBkPSJNMTggNDR2OE0zMCAzM3YzME00MiAyMXY1NE01NCAzN3YyMk02NiAyOXYzOE03OCA0NHY4IgogICAgICAgIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNzcGVjdHJ1bSkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSI3Ii8+Cjwvc3ZnPgo=" alt="" width="40" height="40">Duet</div>
+<div class="tools">
+<button id="bluetooth" hidden><svg><use href="#bt"/></svg>Bluetooth</button>
+<button class="circle" id="helpButton" aria-label="Help" title="Help"><svg><use href="#help-icon"/></svg></button>
+</div>
+</header>
+<main>
+<section class="hero">
+<img id="art" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgNDIwIDE1NiIgd2lkdGg9IjM4MCIgaGVpZ2h0PSIxNDIiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJ2aW9sZXQiIHgxPSIuMTMiIHkxPSIwIiB4Mj0iLjc1IiB5Mj0iMSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiNmNGVhZmYiLz48c3RvcCBvZmZzZXQ9Ii4yNiIgc3RvcC1jb2xvcj0iI2M2YTVmZiIvPjxzdG9wIG9mZnNldD0iLjYiIHN0b3AtY29sb3I9IiM5MDYxZGYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM1MzMzYTIiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9Im1pbnQiIHgxPSIuMTMiIHkxPSIwIiB4Mj0iLjc1IiB5Mj0iMSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiNlZGZmZjkiLz48c3RvcCBvZmZzZXQ9Ii4yNiIgc3RvcC1jb2xvcj0iIzk0ZjRkYyIvPjxzdG9wIG9mZnNldD0iLjYiIHN0b3AtY29sb3I9IiM0NGNkYjYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxMzg0ODEiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJhbmQiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIuNDUiLz48c3RvcCBvZmZzZXQ9Ii40NSIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTUxNDI2IiBzdG9wLW9wYWNpdHk9Ii42MiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZWRnZSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IndoaXRlIiBzdG9wLW9wYWNpdHk9Ii43NCIvPjxzdG9wIG9mZnNldD0iLjI0IiBzdG9wLWNvbG9yPSJ3aGl0ZSIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjgyIiBzdG9wLWNvbG9yPSIjMTAwZjIwIiBzdG9wLW9wYWNpdHk9Ii4xNSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzEwMGYyMCIgc3RvcC1vcGFjaXR5PSIuNjUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImZvYW0iPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjMTgxNjJhIi8+PHN0b3Agb2Zmc2V0PSIuMjgiIHN0b3AtY29sb3I9IiM0ODQ3NWIiLz48c3RvcCBvZmZzZXQ9Ii42NSIgc3RvcC1jb2xvcj0iIzI5MjkzZCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzE2MTUyNSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ibWV0YWwiIHgxPSIwIiB5MT0iLjEiIHgyPSIxIiB5Mj0iLjYiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjZmZmIi8+PHN0b3Agb2Zmc2V0PSIuMzUiIHN0b3AtY29sb3I9IiNiM2FjY2QiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM1NzUwNmQiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9InB1cnBsZS1nbG93Ij4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iIzg5NTJlZSIgc3RvcC1vcGFjaXR5PSIuMjciLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM4MDQzZmYiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iZ3JlZW4tZ2xvdyI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiMyYmVkYzIiIHN0b3Atb3BhY2l0eT0iLjE5Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMjFkNGM1IiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InNwZWN0cnVtIj4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI2M4YTdmZiIvPjxzdG9wIG9mZnNldD0iLjQ1IiBzdG9wLWNvbG9yPSIjOWFhN2ZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNjllZmQwIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGcgaWQ9ImN1cCI+CiAgICAgIDxyZWN0IHg9Ii03IiB5PSItMTQiIHdpZHRoPSIxMCIgaGVpZ2h0PSIyNSIgcng9IjQiIGZpbGw9InVybCgjbWV0YWwpIi8+CiAgICAgIDxyZWN0IHg9Ii04IiB5PSItMSIgd2lkdGg9IjI2IiBoZWlnaHQ9IjQ4IiByeD0iMTIiIGZpbGw9InVybCgjZm9hbSkiIHN0cm9rZT0iIzE2MTUyNSIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgICAgIDxyZWN0IHg9IjEiIHk9IjAiIHdpZHRoPSIxOCIgaGVpZ2h0PSI0NyIgcng9IjkiIGZpbGw9InVybCgjZm9hbSkiIHN0cm9rZT0iIzY1NjE3OSIgc3Ryb2tlLW9wYWNpdHk9Ii4yNiIvPgogICAgICA8cGF0aCBkPSJNMTUgOUMxOCAxNSAxOCAyOSAxNSAzNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTcxNjI2IiBzdHJva2Utd2lkdGg9IjMuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICAgIDxyZWN0IHg9Ii0xNCIgeT0iMiIgd2lkdGg9IjE5IiBoZWlnaHQ9IjQwIiByeD0iOSIgLz4KICAgICAgPHJlY3QgeD0iLTE0IiB5PSIyIiB3aWR0aD0iMTkiIGhlaWdodD0iNDAiIHJ4PSI5IiBmaWxsPSJ1cmwoI2VkZ2UpIi8+CiAgICAgIDxyZWN0IHg9Ii0xNiIgeT0iNiIgd2lkdGg9IjE2IiBoZWlnaHQ9IjMyIiByeD0iOCIvPgogICAgICA8cmVjdCB4PSItMTYiIHk9IjYiIHdpZHRoPSIxNiIgaGVpZ2h0PSIzMiIgcng9IjgiIGZpbGw9InVybCgjZWRnZSkiLz4KICAgICAgPHJlY3QgeD0iLTE1IiB5PSI3IiB3aWR0aD0iMTIiIGhlaWdodD0iMzAiIHJ4PSI2IiBmaWxsPSJ1cmwoI2JhbmQpIi8+CiAgICAgIDxwYXRoIGQ9Ik0tMTIgMTN2OCIgc3Ryb2tlPSIjZmZmIiBvcGFjaXR5PSIuNjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgICA8Y2lyY2xlIGN4PSItOSIgY3k9IjI5IiByPSIxLjQ1IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuODYiLz4KICAgIDwvZz4KICAgIDxwYXRoIGlkPSJhcmNoIiBkPSJNLTQ4IDEzQy01MSA0LTUxLTQtNTAtMTJDLTQ2LTQyLTIyLTU2IDAtNTZDMjYtNTYgNDYtMzYgNTAtMTJRNTIgMSA0OCAxM0wzNiAxMFEzOSAwIDM3LTExQzM0LTMyIDE4LTQzIDAtNDNDLTE5LTQzLTM1LTMwLTM3LTExUS0zOSAwLTM2IDEwWiIvPgogICAgPGcgaWQ9InBhaXIiPgogICAgICA8cGF0aCBkPSJNLTQyIDlDLTUxLTI0LTI4LTQ4IDAtNDhDMjctNDggNTEtMjQgNDIgOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzQzMjQ5IiBzdHJva2Utd2lkdGg9IjE1Ii8+CiAgICAgIDx1c2UgeGxpbms6aHJlZj0iI2FyY2giLz4KICAgICAgPHVzZSB4bGluazpocmVmPSIjYXJjaCIgZmlsbD0idXJsKCNiYW5kKSIvPgogICAgICA8cGF0aCBkPSJNLTQ4LTEwQy00My0zOS0yMS01NCAwLTU0QzI1LTU0IDQyLTM2IDQ3LTE2IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuNTYiIHN0cm9rZS13aWR0aD0iMS42IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgICAgPHBhdGggZD0iTS0zMi0yOUMtMTctNDcgMTMtNTAgMzItMjkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLW9wYWNpdHk9Ii4xOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIiLz4KICAgICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTQyIDE3KSByb3RhdGUoLTE4KSI+PHVzZSB4bGluazpocmVmPSIjY3VwIi8+PC9nPgogICAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MiAxNykgc2NhbGUoLTEgMSkgcm90YXRlKC0xOCkiPjx1c2UgeGxpbms6aHJlZj0iI2N1cCIvPjwvZz4KICAgICAgPHBhdGggZD0iTS00OSA2bDEyLTJNMzcgNGwxMiAyIiBmaWxsPSJub25lIiBzdHJva2U9IiMyNzIyM2YiIHN0cm9rZS13aWR0aD0iMS4yIiBvcGFjaXR5PSIuNjciLz4KICAgIDwvZz4KICA8L2RlZnM+CiAgPGVsbGlwc2UgY3g9IjgxIiBjeT0iNzciIHJ4PSI4MyIgcnk9Ijc4IiBmaWxsPSJ1cmwoI3B1cnBsZS1nbG93KSIvPgogIDxlbGxpcHNlIGN4PSIzMzkiIGN5PSI3NyIgcng9IjgzIiByeT0iNzgiIGZpbGw9InVybCgjZ3JlZW4tZ2xvdykiLz4KICA8ZyBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjEiPgogICAgPGNpcmNsZSBjeD0iODEiIGN5PSI3OCIgcj0iNzMiIHN0cm9rZT0iI2I4OTBmOSIgc3Ryb2tlLW9wYWNpdHk9Ii4xMyIvPgogICAgPGNpcmNsZSBjeD0iMzM5IiBjeT0iNzgiIHI9IjczIiBzdHJva2U9IiM2NWU5ZDUiIHN0cm9rZS1vcGFjaXR5PSIuMTMiLz4KICA8L2c+CiAgPHVzZSB4bGluazpocmVmPSIjcGFpciIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODEgNzQpIHJvdGF0ZSgtMTMpIiBmaWxsPSJ1cmwoI3Zpb2xldCkiLz4KICA8dXNlIHhsaW5rOmhyZWY9IiNwYWlyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMzkgNzQpIHJvdGF0ZSgxMykiIGZpbGw9InVybCgjbWludCkiLz4KICA8cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMSAwKSBzY2FsZSguOSAxKSIgZD0iTTE1MCA3N3YyTTE1Ny41IDc0djhNMTY1IDY3djIyTTE3Mi41IDcxdjE0TTE4MCA2MnYzMk0xODcuNSA1M3Y1ME0xOTUgNjd2MjJNMjAyLjUgNzF2MTRNMjEwIDYwdjM2TTIxNy41IDQ4djYwTTIyNSA1OHY0ME0yMzIuNSA3MHYxNk0yNDAgNjN2MzBNMjQ3LjUgNjl2MThNMjU1IDc0djhNMjYyLjUgNzZ2NE0yNzAgNzd2MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI3NwZWN0cnVtKSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+Cg==" width="420" height="156" alt="">
+<h1 id="title">Listen together</h1>
+<p id="hint">Share one soundtrack with two pairs of headphones.</p>
+</section>
+<div id="desktop" hidden>
+<div class="bar"><h2>Audio outputs</h2><button id="sound" class="link">Sound settings</button></div>
+<div id="cards"></div>
+</div>
+<section id="portable" hidden>
+<div class="bar"><h2>Sharing setup</h2><select id="platform" aria-label="Device type">
+<option value="apple">iPhone or iPad</option><option value="samsung">Samsung Galaxy</option>
+<option value="android">Android / Pixel</option><option value="mac">Mac</option><option value="windows">Windows</option>
+<option value="browser">Browser</option><option value="other">Other device</option></select></div>
+<div class="panel">
+<h3 id="mode"></h3>
+<ol id="instructions"></ol>
+<p id="phoneDevices"></p>
+<div class="phoneTools">
+<button id="phoneVolume" hidden>Volume panel</button>
+<button id="airplay" hidden>Audio destination</button>
+<button id="enable" hidden>Choose two browser outputs</button>
+</div>
+</div>
+</section>
+<p role="status" aria-live="polite" id="advice" hidden></p>
+<p role="alert" id="error" hidden></p>
+<div class="actions">
+<button id="test"><svg><use href="#audio"/></svg>Test sound</button>
+<button id="main" class="primary"><svg><use href="#file"/></svg><span>Open media</span></button>
+</div>
+<div id="more" hidden><button class="link" id="openFile"><svg><use href="#file"/></svg>Open a video or song</button><button id="end" class="link" hidden>Stop sharing</button></div>
+<input type="file" id="filePicker" accept="video/*,audio/*" hidden>
+<section id="player" class="panel" hidden><div class="bar"><h2 id="filename"></h2><button id="clear" aria-label="Close media">Close</button></div>
+<video controls playsinline preload="metadata" id="movie"></video></section>
+<p class="footer" id="note"></p>
+</main>
+</div>
+<dialog id="help">
+<form method="dialog">
+<div class="bar"><h2>Using Duet</h2><button class="circle" aria-label="Close help">×</button></div>
+<p id="how"></p>
+<h3>One side is silent?</h3>
+<p>Check both Bluetooth connections, both headset volumes and your device’s main volume. In your player, choose the system default output.</p>
+<h3>Hearing a delay?</h3>
+<p>Two headsets can buffer sound differently. Select stereo playback and use the built-in microphone during calls.</p>
+<p>Media files stay on this device. Duet doesn’t upload recordings or require an account.</p>
+<button class="primary">Done</button>
+</form>
+</dialog>
+<template id="output">
+<article class="panel">
+<div class="device"><div class="badge"><svg><use href="#phones"/></svg></div>
+<div class="identity"><div class="caption"></div><div class="chooser"><select></select><svg><use href="#down"/></svg></div></div>
+</div>
+<div class="state"></div>
+<div class="volume" hidden>
+<div class="bar"><span>Volume</span><output></output></div>
+<div class="slider"><button class="circle minus" aria-label="Decrease volume">−</button><input type="range" min="0" max="100" step="1"><button class="circle plus" aria-label="Increase volume">+</button></div>
+</div>
+<button class="unmute" hidden>Unmute</button>
+</article>
+</template>
+<script>'use strict';
+const $ = id => document.getElementById(id);
+const desktop = location.search === '?desktop' && location.hostname === '127.0.0.1';
+const android = window.DuetAndroid;
+const ios = window.webkit?.messageHandlers?.duet;
+const movie = $('movie');
+let view = {platform:'',devices:[],active:[]}, selected = ['',''], busy = false, lastURL = '';
+let dual = false, ctx, localSource, branches = [], live, pending = false;
+const helpText = {
+ linux:'Pair both headsets in Bluetooth settings. Pick them here, then start sharing. Duet switches the desktop output and restores your previous preference when you stop.',
+ darwin:'Connect two devices in Bluetooth settings. Duet creates a temporary Mac multi-output device. Fixed-volume devices use their own physical controls.',
+ windows:'Make your first headset the default in Windows Sound. Choose the second output here. Duet mirrors shared-mode playback from the first headset. Exclusive, protected or separately routed audio can bypass sharing.',
+ browser:'Two browser outputs work for files you open here. Choose two distinct physical devices. Each slider changes the level of this player on one output.'
+};
+const instructions = {
+ apple:['Apple Audio Sharing','Connect compatible AirPods or Beats. In Control Center, tap the audio destination button.','Choose Share Audio and bring the second pair close.','Press and hold the volume control to set each level.'],
+ samsung:['Galaxy Dual Audio','Pair both sets in Bluetooth settings.','Swipe down to Quick Settings. Open Media output and check both pairs.','Use the separate sliders in Media output. Availability depends on your Galaxy model.'],
+ android:['Android audio sharing','Connect LE Audio headphones on a supported phone.','Open Bluetooth in Quick Settings and choose Share audio. Pair the second set or use the broadcast QR code.','Use Audio sharing in Connected devices for separate levels. If it’s missing, try your phone’s Media output panel.'],
+ windows:['Windows audio','For system audio, start the Windows edition of Duet. Select one pair as the default under Sound and choose the other in Duet.','For files in this browser, use two browser outputs if available.'],
+ mac:['Mac audio','Use the Mac edition of Duet, or create a Multi-Output Device in Audio MIDI Setup. Select both pairs and enable drift correction for the second.','Choose that device in Sound settings. Use the individual outputs to set the volumes.'],
+ browser:['Play a local file','Select two browser outputs if available, then open a video or song.','If only one output is available, use the device’s own sharing controls first.'],
+ other:['System audio sharing','Pair your headphones. Look for Dual Audio, Share Audio or multiple outputs in your sound settings.','If the device only plays to one set, a compatible dual Bluetooth transmitter or a supported computer is needed.']
+};
+function message(text,kind='error'){
+ $(kind).textContent=text||'';$(kind).hidden=!text;
+}
+function action(text,icon){
+ $('main').querySelector('span').textContent=text;
+ $('main').querySelector('use').setAttribute('href','#'+icon);
+}
+function profile(){
+ const ua=navigator.userAgent;
+ if(ios||/iPad|iPhone|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1))return 'apple';
+ if((android&&android.isSamsung())||/Samsung|SM-[A-Z]/i.test(ua))return 'samsung';
+ if(android||/Android/i.test(ua))return 'android';
+ if(/Mac/.test(ua))return 'mac';
+ if(/Windows/.test(ua))return 'windows';
+ return 'browser';
+}
+function guide(){
+ const name=$('platform').value;
+ const [title,...steps]=instructions[name];
+ $('mode').textContent=title;
+ $('instructions').replaceChildren(...steps.map(s=>{const li=document.createElement('li');li.textContent=s;return li}));
+ $('how').textContent='Your device controls Bluetooth sharing. Duet can play a local file or a test sound through the selected route. A connected headset may still need to be selected in the system output panel.';
+ $('note').textContent='Playback follows your system’s selected output.';
+ $('airplay').hidden=name!=='apple'||(!movie.webkitShowPlaybackTargetPicker&&!ios);
+ $('enable').hidden=!!android||!!ios||!navigator.mediaDevices||!HTMLMediaElement.prototype.setSinkId||!window.AudioContext;
+ if(android){
+   $('phoneVolume').hidden=false;
+   $('bluetooth').hidden=false;
+   $('phoneDevices').textContent=android.devices();
+ }
+}
+function filePicker(){ $('filePicker').click() }
+$('filePicker').onchange=e=>{
+ const file=e.target.files[0]; if(!file)return;
+ message('');
+ if(lastURL)URL.revokeObjectURL(lastURL);
+ movie.src=lastURL=URL.createObjectURL(file);
+ movie.classList.toggle('audio',file.type.startsWith('audio/'));
+ $('filename').textContent=file.name;
+ $('player').hidden=false;
+ $('player').scrollIntoView({block:'nearest'});
+ e.target.value='';
+ movie.play().catch(()=>message('Press Play to start. If this file won’t play, try MP4 or MP3.'));
+};
+movie.onerror=()=>{if(lastURL)message('This device couldn’t read that file. Try MP4 or MP3.')};
+$('clear').onclick=()=>{
+ movie.pause();movie.removeAttribute('src');movie.load();$('player').hidden=true;
+ URL.revokeObjectURL(lastURL);lastURL='';message('');
+};
+$('openFile').onclick=filePicker;
+$('helpButton').onclick=()=>{if($('help').showModal)$('help').showModal();else $('help').open=true};
+$('help').querySelector('form').onsubmit=e=>{e.preventDefault();if($('help').close)$('help').close();else $('help').open=false};
+$('platform').onchange=guide;
+$('airplay').onclick=()=>{if(ios)ios.postMessage('route');else movie.webkitShowPlaybackTargetPicker()};
+$('phoneVolume').onclick=()=>android.volume();
+$('bluetooth').onclick=()=>android?android.bluetooth():request('settings');
+$('sound').onclick=()=>request('sound');
+$('end').onclick=()=>request('stop');
+function audioContext(){
+ if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();
+ return ctx
+}
+async function chime(){
+ const a=audioContext();await a.resume();
+ for(const [i,hz] of [523.25,659.25].entries()){
+   const start=a.currentTime+i*.32;
+   const tone=a.createOscillator(),gain=a.createGain();
+   tone.frequency.value=hz;
+   tone.connect(gain);
+   if(branches.length)branches.forEach(b=>gain.connect(b.gain));else gain.connect(a.destination);
+   gain.gain.setValueAtTime(.0001,start);
+   gain.gain.exponentialRampToValueAtTime(.065,start+.025);
+   gain.gain.exponentialRampToValueAtTime(.0001,start+.305);
+   tone.start(start);tone.stop(start+.31);
+ }
+}
+$('test').onclick=async()=>{
+ if(view.platform==='linux')return request('test');
+ try{await chime()}catch{message('Audio could not start. Check your device’s playback settings.')}
+};
+function card(index){
+ const node=$('output').content.firstElementChild.cloneNode(true);
+ const get=q=>node.querySelector(q);
+ const picker=get('select'),slider=get('input'),number=get('output');
+ get('.caption').textContent='Listener '+(index+1);
+ picker.setAttribute('aria-label','Output for listener '+(index+1));
+ picker.onchange=()=>{selected[index]=picker.value;message('');paint()};
+ function update(value){
+   const pct=Math.min(100,Math.max(0,value));
+   slider.value=pct;number.textContent=pct+'%';
+   slider.style.setProperty('--pct',pct+'%');
+   get('.minus').disabled=pct<=0;get('.plus').disabled=pct>=100;
+ }
+ const change=value=>{
+   const level=Math.min(100,Math.max(0,value));
+   update(level);
+   request('volume',{id:selected[index],level});
+ };
+ slider.oninput=()=>update(+slider.value);
+ slider.onchange=()=>change(+slider.value);
+ get('.minus').onclick=()=>change(+slider.value-5);
+ get('.plus').onclick=()=>change(+slider.value+5);
+ get('.unmute').onclick=()=>request('unmute',{id:selected[index]});
+ $('cards').append(node);
+ return function display(){
+   const id=selected[index],d=view.devices.find(x=>x.id===id);
+   const options=view.devices.map(x=>[x.id,x.name+(view.devices.filter(o=>o.name===x.name).length>1?' · '+x.id.slice(-5):''),x.id===selected[1-index]]);
+   if(!d)options.unshift([id||'',id?'Disconnected':'Choose headphones',false]);
+   const key=JSON.stringify(options);
+   if(picker.dataset.key!==key){
+     picker.dataset.key=key;
+     picker.replaceChildren(...options.map(([id,name,off])=>{const opt=new Option(name,id);opt.disabled=off;return opt}));
+   }
+   picker.value=id;
+   const live=view.active.length===2,linked=!!d?.connected;
+   picker.disabled=live||(view.platform==='windows'&&index===0)||!view.devices.length;
+   let state=!d?'Waiting for a device':linked?(live?'Sharing audio':d.primary?'System default':'Connected'):'Paired · Disconnected';
+   if(live&&!linked)state='Connection lost';
+   else if(live&&d?.muted)state='Muted';
+   else if(live&&d?.level===0)state='Volume is at zero';
+   else if(live&&linked&&d.level<0)state='Use headset volume buttons';
+   get('.state').textContent=state;
+   get('.state').className='state '+(live&&(!linked||d?.muted||d?.level===0)?'warning':linked?'ok':'');
+   get('.unmute').hidden=!(live&&linked&&d.muted);
+   get('.volume').hidden=!(live&&linked&&!d.muted&&d.level>=0);
+   if(d){
+     slider.setAttribute('aria-label',d.name+' volume');
+     for(const [css,verb] of [['.minus','Decrease'],['.plus','Increase']])get(css).setAttribute('aria-label',verb+' '+d.name+' volume');
+     if(!slider.matches(':active')&&!pending)update(d.level);
+   }
+ };
+}
+const cards=[card(0),card(1)];
+function paint(){
+ const live=view.active.length===2;
+ if(live)selected=[...view.active];
+ else {
+   if(view.platform==='windows')selected[0]=view.devices.find(x=>x.primary)?.id||'';
+   for(let i=0;i<2;i++){
+     if(view.platform==='windows'&&i===0)continue;
+     if(!view.devices.some(d=>d.id===selected[i])||selected[i]===selected[1-i])
+       selected[i]=view.devices.find(d=>d.id!==selected[1-i])?.id||'';
+   }
+ }
+ const devices=selected.map(id=>view.devices.find(d=>d.id===id));
+ const missing=devices.some(d=>!d),offline=devices.some(d=>!d?.connected);
+ const silent=devices.filter(d=>d?.muted||d?.level===0);
+ document.body.classList.toggle('sharing',live&&!offline);
+ $('title').textContent=!live?'Listen together':offline?'Connection lost':'Sharing audio';
+ $('hint').textContent=live?(offline?'Reconnect the missing headset to listen together.':dual?'Both outputs play the file you open here.':'Both outputs share your computer’s audio.'):'Share one soundtrack with two pairs of headphones.';
+ $('how').textContent=helpText[view.platform];
+ $('test').disabled=!live||offline||busy;
+ $('main').disabled=busy;
+ $('end').hidden=!(live&&offline&&view.platform==='linux');
+ $('sound').hidden=dual;
+ $('more').hidden=false;
+ $('note').textContent=dual?'These outputs apply only to files played in Duet.':live?'Keep this tab open while sharing.':'Connect your headphones in Bluetooth settings first.';
+ let tip='';
+ if(live&&silent.length)tip=silent.map(d=>d.name).join(' and ')+' may be silent. Check the individual volume controls.';
+ else if(!live&&view.platform==='windows')tip='Make the first headset your Windows default output. Duet sends that mix to the second listener.';
+ message(tip,'advice');
+ if(busy)action('Working…','wave');
+ else if(live&&offline&&view.platform==='linux')action('Reconnect','bt');
+ else if(live)action('Stop sharing','stop');
+ else if(missing&&!dual)action('Connect devices','bt');
+ else action(offline?'Connect & share':'Start sharing','wave');
+ cards.forEach(show=>show());
+}
+let queue=Promise.resolve(),revision=0;
+function request(actionName,extra={}){
+ if(dual)return browserAction(actionName,extra);
+ if(!desktop)return;
+ const actionID=++revision;
+ const fast=actionName==='volume'||actionName==='unmute';
+ if(actionName!=='status'){
+   message('');if(fast)pending=true;
+   else {busy=true;paint()}
+ }
+ queue=queue.then(async()=>{
+   try{
+     const response=await fetch('control',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:actionName,...extra})});
+     if(!response.ok)throw Error();
+     const data=await response.json();
+     view={...data,active:data.active||[],devices:data.devices||[]};
+     if(data.message)message(data.message);
+     else if(actionName!=='status')message('');
+     $('desktop').hidden=false;$('bluetooth').hidden=false;
+   }catch{message('The Duet desktop app isn’t responding. Reopen the app to reconnect.')}
+   finally{
+     if(actionID===revision){pending=false;busy=false;paint()}
+   }
+ });
+ return queue
+}
+$('main').onclick=()=>{
+ if(!dual&&!desktop)return filePicker();
+ if(view.active.length){
+   if(!$('end').hidden)return request('reconnect');
+   return request('stop')
+ }
+ if(selected.some(id=>!id))return request('settings');
+ return request('start',{pair:[...selected]})
+};
+async function loadOutputs(){
+ const api=navigator.mediaDevices;
+ if(api.selectAudioOutput){
+   const one=await api.selectAudioOutput();
+   const two=await api.selectAudioOutput();
+   return [one,two]
+ }
+ if(!confirm('This browser requires microphone permission to list headphones. Duet immediately stops the microphone track without saving or playing it. Continue?'))return [];
+ const permission=await api.getUserMedia({audio:true});
+ permission.getTracks().forEach(t=>t.stop());
+ return (await api.enumerateDevices()).filter(d=>d.kind==='audiooutput'&&d.deviceId&&!['default','communications'].includes(d.deviceId))
+}
+$('enable').onclick=async()=>{
+ try{
+   const found=await loadOutputs();
+   if(new Set(found.map(d=>d.deviceId)).size<2)return message('Choose two different audio outputs. If unavailable, use your system’s audio sharing feature.');
+   view={platform:'browser',active:[],devices:found.map((d,i)=>({id:d.deviceId,name:d.label||'Output '+(i+1),connected:true,level:70}))};
+   dual=true;message('');$('portable').hidden=true;$('desktop').hidden=false;
+   $('bluetooth').hidden=false;$('bluetooth').textContent='System mode';
+   $('bluetooth').onclick=()=>{browserAction('stop');dual=false;location.reload()};
+   paint();
+ }catch{message('Output selection was cancelled or unavailable. Check the browser permissions and try again.')}
+};
+function stopBrowser(){
+ if(localSource){localSource.disconnect();localSource.connect(ctx.destination)}
+ for(const {audio,stream,gain} of branches){
+   audio.pause();audio.srcObject=null;
+   stream.stream.getTracks().forEach(t=>t.stop());gain.disconnect();
+ }
+ branches=[];view.active=[];
+}
+async function browserAction(name,extra={}){
+ message('');
+ if(name==='volume'){
+   const i=view.active.indexOf(extra.id);if(i<0)return;
+   branches[i].gain.gain.setTargetAtTime(extra.level/100,ctx.currentTime,.015);
+   view.devices.find(d=>d.id===extra.id).level=extra.level;
+ }else if(name==='start'){
+   busy=true;paint();
+   try{
+     const a=audioContext();await a.resume();
+     if(!localSource)localSource=a.createMediaElementSource(movie);
+     localSource.disconnect();
+     for(const id of extra.pair){
+       const gain=a.createGain(),stream=a.createMediaStreamDestination(),audio=new Audio();
+       branches.push({audio,stream,gain});
+       gain.gain.value=view.devices.find(d=>d.id===id).level/100;
+       await audio.setSinkId(id);audio.srcObject=stream.stream;
+       localSource.connect(gain);gain.connect(stream);await audio.play();
+     }
+     view.active=extra.pair;
+   }catch{movie.pause();stopBrowser();message('This browser couldn’t play through both outputs. Choose system mode or try another browser.')}
+   busy=false;
+ }else stopBrowser();
+ paint()
+}
+navigator.mediaDevices?.addEventListener?.('devicechange',async()=>{
+ if(!dual||!view.active.length)return;
+ const ids=(await navigator.mediaDevices.enumerateDevices()).map(d=>d.deviceId);
+ if(view.active.some(id=>!ids.includes(id))){movie.pause();stopBrowser();paint();message('An output disconnected. Switch to system mode to select your devices again.')}
+});
+if(desktop){
+ live=new EventSource('live');
+ $('main').disabled=true;request('status');
+ setInterval(()=>{if(!busy&&!pending&&!document.hidden)request('status')},2500);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!busy&&!pending)request('status')});
+}else{
+ $('portable').hidden=false;$('platform').value=profile();guide();
+ if(android)window.addEventListener('focus',guide);
+ if('serviceWorker' in navigator&&location.protocol==='https:'&&!android&&!ios)navigator.serviceWorker.register('worker.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
